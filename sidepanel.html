@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SiteMover</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">SM</span>
+        <div class="brand-text">
+          <h1>SiteMover</h1>
+          <p class="subtitle">SEO uyumlu içerik taşıyıcı</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <button type="button" id="btn-refresh" class="btn btn-primary" title="Sayfayı yeniden tara">
+        Yenile
+      </button>
+      <button type="button" id="btn-select-all" class="btn btn-ghost">Tümünü seç</button>
+      <button type="button" id="btn-select-none" class="btn btn-ghost">Seçimi kaldır</button>
+    </section>
+
+    <section class="filters">
+      <label class="filter-chip">
+        <input type="checkbox" id="filter-heading" checked />
+        Başlıklar
+      </label>
+      <label class="filter-chip">
+        <input type="checkbox" id="filter-content" checked />
+        Metinler
+      </label>
+      <label class="filter-chip">
+        <input type="checkbox" id="filter-meta" checked />
+        Meta
+      </label>
+      <label class="filter-chip">
+        <input type="checkbox" id="filter-media" checked />
+        Görseller
+      </label>
+    </section>
+
+    <section id="page-info" class="page-info hidden">
+      <p id="page-url" class="page-url"></p>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section id="status" class="status">Sayfa taranıyor…</section>
+
+    <ul id="item-list" class="item-list" hidden></ul>
+
+    <footer class="footer">
+      <div class="footer-meta">
+        <span id="selected-count">0 seçili</span>
+      </div>
+      <div class="footer-actions">
+        <label class="export-mode">
+          <span>Format</span>
+          <select id="export-format">
+            <option value="fragment">HTML parçası (CMS için)</option>
+            <option value="document">Tam HTML belgesi</option>
+          </select>
+        </label>
+        <button type="button" id="btn-download" class="btn btn-download" disabled>
+          İndir (.html)
+        </button>
+      </div>
+    </footer>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SiteMover",
+  "version": "1.0.0",
+  "description": "Sitedeki başlık ve metinleri SEO yapısını koruyarak seçip HTML olarak indirin.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SiteMover — Yan paneli aç"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
